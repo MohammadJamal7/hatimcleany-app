@@ -1,0 +1,117 @@
+App Pages/Screens
+-----------------
+1. Splash Screen (app logo/loading)
+2. Onboarding/Welcome Screens (optional, for first-time users)
+3. Privacy Policy Dialog (shown on first launch, must accept to proceed)
+4. Login/Register Page (email via Supabase)
+5. Home Page (service categories, featured services)
+6. Service Details Page (info, pricing, book now)
+7. Booking Page (select service, date/time, address, confirm)
+8. Order History Page (past/upcoming bookings)
+9. Profile Page (user info, change password, language switch)
+10. Ratings & Reviews Page (submit/view feedback)
+11. Admin Panel (for admins only: manage services, bookings, users)
+12. Settings Page (app preferences, privacy policy, logout, etc.)
+13. Multi-language Support (toggle in profile/settings)
+
+Dialogs/Popups:
+- Privacy Policy Dialog (on first launch)
+- Booking Confirmation Dialog
+- Error/Success Dialogs
+- Logout Confirmation Dialog
+
+
+IMPLEMENTATION STATUS
+====================
+
+✅ COMPLETED:
+- App Theme & Colors (Material 3 design)
+- Multi-language Support (English & Arabic)
+- Authentication System (Sign up, Login with Supabase)
+- Service Store UI
+- Booking System UI & Logic
+- Order History Screen
+- Ratings & Reviews System
+- Profile Management
+- Privacy Policy Dialog (on first launch)
+- BLoC State Management (Auth, Service, Booking, Review)
+- Supabase Integration (Auth, Database operations)
+- LocalStorage Service (SharedPreferences)
+- Custom Widgets & Components
+- Routing & Navigation
+- Error Handling & Loading States
+- Form Validation
+
+📋 SETUP REQUIRED:
+1. Configure Supabase URL and Anon Key in lib/services/supabase_service.dart
+2. Create database tables in Supabase (see IMPLEMENTATION_GUIDE.md)
+3. Update placeholder user IDs with actual user from auth
+4. Run: flutter pub get
+5. Run: flutter run
+
+⚙️ TODO/OPTIONAL:
+- Admin Panel Implementation (service management dashboard)
+- Image Upload to Supabase Storage
+- Payment Gateway Integration
+- Push Notifications
+- In-app Chat with Cleaners
+- Cleaner Profiles & Tracking
+- Loyalty Points System
+- Analytics Integration
+- Dark Mode Support
+- Offline Mode Support
+
+📊 Project Statistics:
+- Total Files Created: 25+
+- Lines of Code: ~2,500+
+- Packages Used: 20+
+- Screens Implemented: 9
+- BLoCs Implemented: 4
+- Models: 4
+- Services: 2
+
+🚀 Next Steps:
+1. Review IMPLEMENTATION_GUIDE.md for detailed setup instructions
+2. Configure Supabase credentials
+3. Create database tables
+4. Test authentication flow
+5. Add sample services data
+6. Deploy and publish
+App Feature Plan for Cleaning Services Company
+
+1. User Registration & Login (with email via Supabase Auth)
+2. Service Store (list of cleaning services, details, prices)
+3. Booking System (users can book a service, select date/time, address)
+4. Order History (users see past and upcoming bookings)
+5. Payment Integration (cash on delivery)
+6. Push Notifications (booking confirmations, reminders)
+7. Admin Panel (manage services, view bookings, manage users)
+8. Ratings & Reviews (users rate services and leave feedback)
+9. Profile Management (update user info, change password)
+10. Multi-language Support (Arabic/English)
+
+
+Theme & Color Palette Suggestions
+---------------------------------
+Color Palette:
+- Primary: Clean Blue (#2196F3) or Teal (#009688)
+- Accent: Fresh Green (#4CAF50)
+- Background: White (#FFFFFF) or Light Gray (#F5F5F5)
+- Secondary: Soft Gray (#BDBDBD) or Light Beige (#FFF8E1)
+- Alert/Action: Orange (#FF9800) or Yellow (#FFEB3B)
+
+Component Style:
+- Rounded corners for cards, buttons, and input fields
+- Subtle shadows for cards and modals
+- Large, clear icons for services and navigation
+- Ample spacing and padding
+- Simple, readable fonts (Roboto, Open Sans, or system default)
+
+Imagery:
+- High-quality, positive images of clean spaces and happy people
+- Simple, easily recognizable service icons
+
+Other UI Tips:
+- Easy navigation bar (bottom or side, with icons and labels)
+- Prominent call-to-action buttons (e.g., “Book Now”)
+- Support for dark mode (optional)

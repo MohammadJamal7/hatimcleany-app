@@ -134,7 +134,14 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         emit(const AuthError(message: 'Sign in failed'));
       }
     } catch (e) {
-      emit(AuthError(message: e.toString()));
+      final errorMsg = e.toString().toLowerCase();
+      if (errorMsg.contains('invalid login credentials') ||
+          errorMsg.contains('invalid email or password') ||
+          errorMsg.contains('invalid credentials')) {
+        emit(const AuthError(message: 'Incorrect email or password.'));
+      } else {
+        emit(const AuthError(message: 'Sign in failed. Please try again.'));
+      }
     }
   }
 

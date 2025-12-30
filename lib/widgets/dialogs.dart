@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:hatimcleany/config/theme.dart';
 import 'package:hatimcleany/l10n/app_localizations.dart';
 
-class PrivacyPolicyDialog extends StatelessWidget {
+class PrivacyPolicyDialog extends StatefulWidget {
   final VoidCallback onAccept;
   final VoidCallback? onDecline;
 
@@ -13,36 +13,141 @@ class PrivacyPolicyDialog extends StatelessWidget {
   }) : super(key: key);
 
   @override
-  Widget build(BuildContext context) {
-    final localizations = AppLocalizations.of(context);
+  State<PrivacyPolicyDialog> createState() => _PrivacyPolicyDialogState();
+}
 
-    return AlertDialog(
-      title: Text(localizations?.translate('privacy_policy_title') ?? 'Privacy Policy'),
-      content: SingleChildScrollView(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              localizations?.translate('privacy_policy_content') ?? '',
-              style: Theme.of(context).textTheme.bodyMedium,
+class _PrivacyPolicyDialogState extends State<PrivacyPolicyDialog> {
+  late String _currentLanguage;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _currentLanguage = Localizations.localeOf(context).languageCode;
+  }
+
+  void _changeLanguage(String languageCode) {
+    setState(() {
+      _currentLanguage = languageCode;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    // Get localizations for the current language
+    final locale = Locale(_currentLanguage);
+    final localizations = AppLocalizations(locale);
+    localizations.load();
+
+    return Dialog(
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      child: Column(
+        children: [
+          // Header with Language Toggle
+          Container(
+            decoration: const BoxDecoration(
+              color: AppTheme.primaryColor,
+              borderRadius: BorderRadius.only(
+                topLeft: Radius.circular(12),
+                topRight: Radius.circular(12),
+              ),
             ),
-          ],
-        ),
-      ),
-      actions: [
-        if (onDecline != null)
-          TextButton(
-            onPressed: onDecline,
-            child: Text(
-              localizations?.translate('decline') ?? 'Decline',
-              style: const TextStyle(color: AppTheme.errorColor),
+            padding: const EdgeInsets.all(16),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Expanded(
+                  child: Text(
+                    localizations.translate('privacy_policy_title') ?? 'Privacy Policy',
+                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                      color: Colors.white,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+                // Language Toggle Buttons
+                Row(
+                  children: [
+                    Container(
+                      decoration: BoxDecoration(
+                        color: _currentLanguage == 'en' ? Colors.white : Colors.transparent,
+                        borderRadius: BorderRadius.circular(4),
+                      ),
+                      child: TextButton(
+                        onPressed: () => _changeLanguage('en'),
+                        child: Text(
+                          'EN',
+                          style: TextStyle(
+                            color: _currentLanguage == 'en' ? AppTheme.primaryColor : Colors.white,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 4),
+                    Container(
+                      decoration: BoxDecoration(
+                        color: _currentLanguage == 'ar' ? Colors.white : Colors.transparent,
+                        borderRadius: BorderRadius.circular(4),
+                      ),
+                      child: TextButton(
+                        onPressed: () => _changeLanguage('ar'),
+                        child: Text(
+                          'AR',
+                          style: TextStyle(
+                            color: _currentLanguage == 'ar' ? AppTheme.primaryColor : Colors.white,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
             ),
           ),
-        ElevatedButton(
-          onPressed: onAccept,
-          child: Text(localizations?.translate('accept') ?? 'Accept'),
-        ),
-      ],
+          // Content
+          Expanded(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(16),
+              child: Text(
+                localizations.translate('privacy_policy_content') ?? '',
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                  height: 1.6,
+                ),
+                textDirection: _currentLanguage == 'ar' ? TextDirection.rtl : TextDirection.ltr,
+              ),
+            ),
+          ),
+          // Actions
+          Padding(
+            padding: const EdgeInsets.all(16),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                if (widget.onDecline != null) ...[
+                  OutlinedButton(
+                    onPressed: widget.onDecline,
+                    child: Text(
+                      localizations.translate('decline') ?? 'Decline',
+                      style: const TextStyle(color: AppTheme.errorColor),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                ],
+                ElevatedButton(
+                  onPressed: widget.onAccept,
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppTheme.primaryColor,
+                    foregroundColor: Colors.white,
+                    padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+                  ),
+                  child: Text(localizations.translate('accept') ?? 'Accept'),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

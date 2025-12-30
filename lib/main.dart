@@ -42,6 +42,7 @@ class _MyAppState extends State<MyApp> {
   @override
   void initState() {
     super.initState();
+    _currentLocale = const Locale('ar'); // Initialize with default Arabic
     _loadLanguage();
   }
 
@@ -108,12 +109,45 @@ class _MyAppState extends State<MyApp> {
             } else if (state is AuthAuthenticated) {
               return _buildHomeWithPrivacyPolicy(context);
             } else {
-              return const LoginScreen();
+              // Check if new user needs to accept privacy policy
+              return _buildLoginWithPrivacyPolicy(context);
             }
           },
         ),
         onGenerateRoute: _generateRoute,
       ),
+    );
+  }
+
+  Widget _buildLoginWithPrivacyPolicy(BuildContext context) {
+    return FutureBuilder<bool>(
+      future: LocalStorageService().hasAcceptedPrivacyPolicy(),
+      builder: (context, snapshot) {
+        // If already accepted, just show the login screen
+        if (snapshot.data == true) {
+          return const LoginScreen();
+        }
+
+        // If not accepted yet, show the privacy policy dialog on top of login
+        return Scaffold(
+          body: Stack(
+            children: [
+              const LoginScreen(),
+              Dialog(
+                child: PrivacyPolicyDialog(
+                  onAccept: () async {
+                    await LocalStorageService()
+                        .setPrivacyPolicyAccepted(true);
+                    if (mounted) {
+                      setState(() {});
+                    }
+                  },
+                ),
+              ),
+            ],
+          ),
+        );
+      },
     );
   }
 

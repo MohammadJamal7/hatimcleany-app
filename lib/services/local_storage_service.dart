@@ -25,7 +25,7 @@ class LocalStorageService {
 
   // Language
   Future<String> getLanguage() async {
-    return _prefs.getString('language') ?? 'en';
+    return _prefs.getString('language') ?? 'ar';
   }
 
   Future<void> setLanguage(String language) async {

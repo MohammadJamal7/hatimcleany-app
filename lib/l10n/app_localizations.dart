@@ -42,6 +42,7 @@ class AppLocalizations {
     'invalid_email': 'Please enter a valid email',
     'password_mismatch': 'Passwords do not match',
     'logout': 'Logout',
+    'logout_confirm': 'Are you sure you want to logout?',
 
     // Home
     'home': 'Home',
@@ -89,6 +90,9 @@ class AppLocalizations {
     'settings': 'Settings',
     'about': 'About',
     'privacy_policy': 'Privacy Policy',
+    'request_delete_account': 'Request Account Deletion',
+    'delete_account': 'Delete Account',
+    'delete_account_confirm': 'Are you sure you want to request account deletion? This action cannot be undone. You will receive an email confirmation.',
 
     // Ratings & Reviews
     'ratings': 'Ratings & Reviews',
@@ -132,7 +136,7 @@ class AppLocalizations {
     'privacy_policy_title': 'Privacy Policy',
     'accept': 'Accept',
     'decline': 'Decline',
-    'privacy_policy_content': 'PRIVACY POLICY\n\nEffective Date: December 2024\n\nWelcome to Hatim Cleaners. We are committed to protecting your privacy and ensuring you have a positive experience on our platform. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our mobile application.\n\n1. INFORMATION WE COLLECT\nWe collect information you provide directly, including:\n- Account information (name, email, phone number, address)\n- Booking details (service preferences, dates, times, special requests)\n- Payment information (processed securely through third-party providers)\n- Communication data (messages, reviews, and ratings)\n- Device information (device ID, OS, app version)\n\n2. HOW WE USE YOUR INFORMATION\nWe use your information to:\n- Provide and improve our cleaning services\n- Process bookings and payments\n- Send service confirmations and updates\n- Respond to inquiries and customer support requests\n- Send promotional offers (with your consent)\n- Prevent fraud and ensure security\n- Comply with legal obligations\n\n3. DATA SECURITY\nWe implement industry-standard security measures to protect your personal data. However, no method of transmission over the internet is 100% secure. We encourage you to use strong passwords and keep your account secure.\n\n4. THIRD-PARTY SERVICES\nWe may share information with:\n- Payment processors (to process transactions)\n- Service providers (to deliver cleaning services)\n- Analytics providers (to understand usage patterns)\nThese parties are bound by confidentiality agreements.\n\n5. YOUR RIGHTS\nYou have the right to:\n- Access your personal data\n- Request corrections to inaccurate data\n- Request deletion of your data\n- Opt out of promotional communications\n- Withdraw consent for data processing\n\n6. COOKIES AND TRACKING\nWe use local storage to remember your preferences and language settings. You can clear this data in your app settings.\n\n7. CHANGES TO THIS POLICY\nWe may update this Privacy Policy periodically. Changes will be notified through the app.\n\n8. CONTACT US\nFor privacy concerns, contact us at:\nEmail: privacy@hatimcleaners.com\nPhone: +962 (0) 6 1234 5678\nLocation: Amman, Jordan\n\nBy using Hatim Cleaners, you consent to our Privacy Policy.',
+    'privacy_policy_content': 'PRIVACY POLICY\n\nEffective Date: December 2024\n\nWelcome to Hatim Cleaners, your trusted professional cleaning services provider. We are committed to protecting your privacy and ensuring you have a positive experience. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our mobile application.\n\n1. INFORMATION WE COLLECT\nWe collect information you provide directly, including:\n- Account information (name, email, phone number, address)\n- Booking details (service type, location, dates, times, special requests)\n- Payment information (processed securely through third-party providers)\n- Communication data (messages, reviews, and ratings)\n- Device information (device ID, OS, app version)\n\n2. HOW WE USE YOUR INFORMATION\nWe use your information to:\n- Provide professional cleaning services\n- Schedule and confirm your bookings\n- Process payments securely\n- Send service updates and notifications\n- Respond to your inquiries and support requests\n- Improve our service quality\n- Send promotional offers (with your consent)\n- Prevent fraud and ensure security\n- Comply with legal obligations\n\n3. DATA SECURITY\nWe implement industry-standard security measures to protect your personal data. All transactions are encrypted and secure. We encourage you to use strong passwords and keep your account information confidential.\n\n4. THIRD-PARTY SERVICES\nWe may share information with:\n- Payment processors (to process transactions securely)\n- Service partners (to deliver cleaning services)\n- Analytics providers (to improve our services)\nAll partners are bound by strict confidentiality agreements.\n\n5. YOUR RIGHTS\nYou have the right to:\n- Access your personal data\n- Request corrections to inaccurate information\n- Request deletion of your data\n- Opt out of promotional communications\n- Update your preferences anytime\n\n6. DATA STORAGE\nWe use secure local storage to remember your preferences and language settings. You can clear this data in your app settings anytime.\n\n7. UPDATES TO THIS POLICY\nWe may update this Privacy Policy periodically. You will be notified of any significant changes through the app.\n\n8. CONTACT US\nFor privacy concerns or questions, contact us:\nEmail: rosefieldcleaningservices@outlook.com\nPhone: +962 7 7017 8392\nWebsite: https://rosefieldcleaningservices.com/\n\nBy using Hatim Cleaners, you agree to our Privacy Policy.',
       // Review Input Hint
       'share_experience': 'Share your experience',
   };
@@ -154,6 +158,7 @@ class AppLocalizations {
     'invalid_email': 'يرجى إدخال بريد إلكتروني صحيح',
     'password_mismatch': 'كلمات المرور غير متطابقة',
     'logout': 'تسجيل الخروج',
+    'logout_confirm': 'هل أنت متأكد أنك تريد تسجيل الخروج؟',
 
     // Home
     'home': 'الرئيسية',
@@ -201,6 +206,9 @@ class AppLocalizations {
     'settings': 'الإعدادات',
     'about': 'حول',
     'privacy_policy': 'سياسة الخصوصية',
+    'request_delete_account': 'طلب حذف الحساب',
+    'delete_account': 'حذف الحساب',
+    'delete_account_confirm': 'هل أنت متأكد من رغبتك في طلب حذف الحساب؟ لا يمكن التراجع عن هذا الإجراء. ستتلقى تأكيداً عبر البريد الإلكتروني.',
 
     // Ratings & Reviews
     'ratings': 'التقييمات والتعليقات',
@@ -244,7 +252,7 @@ class AppLocalizations {
     'privacy_policy_title': 'سياسة الخصوصية',
     'accept': 'أقبل',
     'decline': 'رفض',
-    'privacy_policy_content': 'سياسة الخصوصية\n\nتاريخ السريان: ديسمبر 2024\n\nمرحباً بك في تطبيق حاتم كلينرز. نحن ملتزمون بحماية خصوصيتك وضمان حصولك على تجربة إيجابية على منصتنا. تشرح سياسة الخصوصية هذه كيفية جمعنا واستخدامنا والكشف عن بيانات حسابك عند استخدام تطبيقنا.\n\n1. المعلومات التي نجمعها\nنجمع المعلومات التي تقدمها مباشرة، بما فيها:\n- معلومات الحساب (الاسم، البريد الإلكتروني، رقم الهاتف، العنوان)\n- تفاصيل الحجوزات (تفضيلات الخدمة، التواريخ، الأوقات، الطلبات الخاصة)\n- معلومات الدفع (معالجة آمنة من خلال مزودي خدمات الطرف الثالث)\n- بيانات الاتصال (الرسائل والمراجعات والتقييمات)\n- معلومات الجهاز (معرّف الجهاز، نظام التشغيل، إصدار التطبيق)\n\n2. كيفية استخدام معلوماتك\nنستخدم معلوماتك لـ:\n- توفير وتحسين خدمات التنظيف الخاصة بنا\n- معالجة الحجوزات والدفعات\n- إرسال تأكيدات الخدمة والتحديثات\n- الرد على الاستفسارات وطلبات دعم العملاء\n- إرسال العروض الترويجية (بموافقتك)\n- منع الاحتيال وضمان الأمان\n- الامتثال للالتزامات القانونية\n\n3. أمان البيانات\nنطبق تدابير أمان معيارية لحماية بيانتك الشخصية. ومع ذلك، لا توجد طريقة نقل عبر الإنترنت آمنة بنسبة 100%. نشجعك على استخدام كلمات مرور قوية والحفاظ على أمان حسابك.\n\n4. خدمات الطرف الثالث\nقد نشارك المعلومات مع:\n- معالجات الدفع (لمعالجة المعاملات)\n- مزودي الخدمات (لتقديم خدمات التنظيف)\n- مزودي التحليلات (لفهم أنماط الاستخدام)\nهذه الأطراف مقيدة باتفاقيات السرية.\n\n5. حقوقك\nلديك الحق في:\n- الوصول إلى بيانتك الشخصية\n- طلب تصحيحات البيانات غير الدقيقة\n- طلب حذف بيانتك\n- إلغاء الاشتراك من الاتصالات الترويجية\n- سحب الموافقة على معالجة البيانات\n\n6. ملفات تعريف الارتباط والتتبع\nنستخدم التخزين المحلي لتذكر تفضيلاتك وإعدادات اللغة. يمكنك مسح هذه البيانات في إعدادات التطبيق.\n\n7. التغييرات على هذه السياسة\nقد نحدّث سياسة الخصوصية هذه بشكل دوري. سيتم إخطارك بالتغييرات من خلال التطبيق.\n\n8. اتصل بنا\nللمخاوف المتعلقة بالخصوصية، تواصل معنا على:\nالبريد الإلكتروني: privacy@hatimcleaners.com\nالهاتف: +962 (0) 6 1234 5678\nالموقع: عمّان، الأردن\n\nباستخدام تطبيق حاتم كلينرز، فإنك توافق على سياسة الخصوصية هذه.',
+    'privacy_policy_content': 'سياسة الخصوصية\n\nتاريخ السريان: ديسمبر 2024\n\nمرحباً بك في تطبيق حاتم كلينرز، مزود خدمات التنظيف المهنية الموثوقة. نحن ملتزمون بحماية خصوصيتك وضمان حصولك على تجربة إيجابية. تشرح سياسة الخصوصية هذه كيفية جمعنا واستخدامنا لبيانات حسابك عند استخدام تطبيقنا.\n\n1. المعلومات التي نجمعها\nنجمع المعلومات التي تقدمها مباشرة، بما فيها:\n- معلومات الحساب (الاسم، البريد الإلكتروني، رقم الهاتف، العنوان)\n- تفاصيل الحجوزات (نوع الخدمة، الموقع، التواريخ، الأوقات، الطلبات الخاصة)\n- معلومات الدفع (معالجة آمنة من خلال مزودي خدمات الطرف الثالث)\n- بيانات الاتصال (الرسائل والمراجعات والتقييمات)\n- معلومات الجهاز (معرّف الجهاز، نظام التشغيل، إصدار التطبيق)\n\n2. كيفية استخدام معلوماتك\nنستخدم معلوماتك لـ:\n- توفير خدمات التنظيف الاحترافية\n- جدولة وتأكيد حجوزاتك\n- معالجة الدفعات بأمان\n- إرسال تحديثات الخدمة والإخطارات\n- الرد على استفسارات دعم العملاء\n- تحسين جودة خدماتنا\n- إرسال العروض الترويجية (بموافقتك)\n- منع الاحتيال وضمان الأمان\n- الامتثال للالتزامات القانونية\n\n3. أمان البيانات\nنطبق تدابير أمان معيارية لحماية بيانتك الشخصية. جميع المعاملات مشفرة وآمنة. نشجعك على استخدام كلمات مرور قوية والحفاظ على سرية بيانات حسابك.\n\n4. خدمات الطرف الثالث\nقد نشارك المعلومات مع:\n- معالجات الدفع (لمعالجة المعاملات بأمان)\n- شركاء الخدمة (لتقديم خدمات التنظيف)\n- مزودي التحليلات (لتحسين خدماتنا)\nجميع الشركاء مقيدون باتفاقيات سرية صارمة.\n\n5. حقوقك\nلديك الحق في:\n- الوصول إلى بيانتك الشخصية\n- طلب تصحيح المعلومات غير الدقيقة\n- طلب حذف بيانتك\n- إلغاء الاشتراك من الاتصالات الترويجية\n- تحديث تفضيلاتك في أي وقت\n\n6. تخزين البيانات\nنستخدم التخزين المحلي الآمن لتذكر تفضيلاتك وإعدادات اللغة. يمكنك مسح هذه البيانات في إعدادات التطبيق في أي وقت.\n\n7. التحديثات على هذه السياسة\nقد نحدّث سياسة الخصوصية هذه بشكل دوري. سيتم إخطارك بأي تغييرات مهمة من خلال التطبيق.\n\n8. اتصل بنا\nللمخاوف المتعلقة بالخصوصية أو الأسئلة، تواصل معنا:\nالبريد الإلكتروني: rosefieldcleaningservices@outlook.com\nالهاتف: +962 7 7017 8392\nالموقع الإلكتروني: https://rosefieldcleaningservices.com/\n\nباستخدام تطبيق حاتم كلينرز، فإنك توافق على سياسة الخصوصية هذه.',
       // Review Input Hint
       'share_experience': 'شاركنا تجربتك',
   };

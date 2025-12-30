@@ -14,6 +14,7 @@ class ProfileScreen extends StatefulWidget {
 }
 
 class _ProfileScreenState extends State<ProfileScreen> {
+    String? _selectedLanguage;
   late TextEditingController _nameController;
   late TextEditingController _emailController;
   late TextEditingController _phoneController;
@@ -31,6 +32,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
     // Load user profile data
     _loadUserProfile();
+
+    // Set initial selected language from current locale
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final locale = Localizations.localeOf(context);
+      setState(() {
+        _selectedLanguage = locale.languageCode;
+      });
+    });
   }
 
   Future<void> _loadUserProfile() async {
@@ -64,15 +73,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
   }
 
   void _handleLogout() {
+    final localizations = AppLocalizations.of(context);
     showDialog(
       context: context,
       builder: (_) => AlertDialog(
-        title: const Text('Logout'),
-        content: const Text('Are you sure you want to logout?'),
+        title: Text(localizations?.translate('logout') ?? 'Logout'),
+        content: Text(localizations?.translate('logout_confirm') ?? 'Are you sure you want to logout?'),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('Cancel'),
+            child: Text(localizations?.translate('cancel') ?? 'Cancel'),
           ),
           TextButton(
             onPressed: () {
@@ -80,7 +90,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               context.read<AuthBloc>().add(const AuthSignOutEvent());
               Navigator.of(context).pushReplacementNamed('/login');
             },
-            child: const Text('Logout'),
+            child: Text(localizations?.translate('logout') ?? 'Logout'),
           ),
         ],
       ),
@@ -89,11 +99,186 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
   void _changeLanguage(String language) {
     myAppKey.currentState?.changeLanguage(language);
+    setState(() {
+      _selectedLanguage = language;
+    });
+  }
+
+  void _handleDeleteAccountRequest() {
+    final localizations = AppLocalizations.of(context);
+    final supabaseService = SupabaseService();
+    final passwordController = TextEditingController();
+    final mainContext = context; // Save main context
+    
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (dialogContext) => StatefulBuilder(
+        builder: (stateContext, setState) => AlertDialog(
+          title: Text(localizations?.translate('delete_account') ?? 'Delete Account'),
+          content: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  localizations?.translate('delete_account_confirm') ??
+                      'Are you sure you want to request account deletion?',
+                  style: const TextStyle(color: Colors.red, fontWeight: FontWeight.bold),
+                ),
+                const SizedBox(height: 16),
+                Text(
+                  'This action cannot be undone. All your data will be permanently deleted.',
+                  style: TextStyle(color: Colors.grey[700], fontSize: 12),
+                ),
+                const SizedBox(height: 20),
+                TextField(
+                  controller: passwordController,
+                  obscureText: true,
+                  decoration: InputDecoration(
+                    labelText: localizations?.translate('password') ?? 'Password',
+                    hintText: 'Enter your password to confirm',
+                    border: const OutlineInputBorder(),
+                    prefixIcon: const Icon(Icons.lock),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () {
+                Navigator.pop(dialogContext);
+                passwordController.dispose();
+              },
+              child: Text(localizations?.translate('cancel') ?? 'Cancel'),
+            ),
+            TextButton(
+              onPressed: () async {
+                if (passwordController.text.isEmpty) {
+                  ScaffoldMessenger.of(mainContext).showSnackBar(
+                    const SnackBar(
+                      content: Text('Please enter your password'),
+                      backgroundColor: Colors.orange,
+                    ),
+                  );
+                  return;
+                }
+
+                // Close the password dialog first
+                Navigator.pop(dialogContext);
+                
+                // Show loading dialog
+                showDialog(
+                  context: mainContext,
+                  barrierDismissible: false,
+                  builder: (loadingContext) => AlertDialog(
+                    title: const Text('Deleting Account'),
+                    content: const Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        CircularProgressIndicator(),
+                        SizedBox(height: 16),
+                        Text('Please wait...'),
+                      ],
+                    ),
+                  ),
+                );
+
+                try {
+                  final user = supabaseService.getCurrentUser();
+                  if (user == null) {
+                    if (mounted) {
+                      Navigator.pop(mainContext);
+                    }
+                    throw Exception('User not found');
+                  }
+
+                  // Verify password by attempting to re-authenticate
+                  try {
+                    await supabaseService.client.auth.signInWithPassword(
+                      email: user.email ?? '',
+                      password: passwordController.text,
+                    );
+                  } catch (e) {
+                    if (mounted) {
+                      Navigator.pop(mainContext); // Close loading dialog
+                    }
+                    passwordController.dispose();
+                    if (mounted) {
+                      ScaffoldMessenger.of(mainContext).showSnackBar(
+                        const SnackBar(
+                          content: Text('Incorrect password'),
+                          backgroundColor: Colors.red,
+                        ),
+                      );
+                    }
+                    return;
+                  }
+
+                  // Delete user account
+                  await supabaseService.deleteUserAccount(user.id);
+
+                  // Close loading dialog
+                  if (mounted) {
+                    Navigator.pop(mainContext);
+                  }
+                  
+                  // Sign out
+                  await supabaseService.signOut();
+
+                  // Clear local storage
+                  final localStorageService = LocalStorageService();
+                  await localStorageService.clearAll();
+
+                  if (mounted) {
+                    // Show success message
+                    ScaffoldMessenger.of(mainContext).showSnackBar(
+                      SnackBar(
+                        content: Text(
+                          localizations?.translate('success') ?? 'Account deleted successfully',
+                        ),
+                        backgroundColor: Colors.green,
+                      ),
+                    );
+
+                    // Redirect to login
+                    Future.delayed(const Duration(seconds: 1), () {
+                      if (mounted) {
+                        mainContext.read<AuthBloc>().add(const AuthCheckStatusEvent());
+                        Navigator.of(mainContext).pushReplacementNamed('/login');
+                      }
+                    });
+                  }
+                } catch (e) {
+                  if (mounted) {
+                    Navigator.pop(mainContext); // Close loading dialog
+                  }
+                  passwordController.dispose();
+                  if (mounted) {
+                    ScaffoldMessenger.of(mainContext).showSnackBar(
+                      SnackBar(
+                        content: Text('Error: ${e.toString()}'),
+                        backgroundColor: Colors.red,
+                      ),
+                    );
+                  }
+                }
+              },
+              child: Text(
+                localizations?.translate('delete_account') ?? 'Delete Account',
+                style: const TextStyle(color: Colors.red),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context);
+    _selectedLanguage ??= Localizations.localeOf(context).languageCode;
 
     return Scaffold(
       appBar: AppBar(
@@ -201,15 +386,15 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         localizations?.translate('language') ?? 'Language',
                       ),
                       trailing: DropdownButton<String>(
-                        value: 'en',
-                        items: [
+                        value: _selectedLanguage,
+                        items: const [
                           DropdownMenuItem(
                             value: 'en',
-                            child: const Text('English'),
+                            child: Text('English'),
                           ),
                           DropdownMenuItem(
                             value: 'ar',
-                            child: const Text('العربية'),
+                            child: Text('العربية'),
                           ),
                         ],
                         onChanged: (value) {
@@ -245,6 +430,15 @@ class _ProfileScreenState extends State<ProfileScreen> {
             CustomButton(
               label: localizations?.translate('logout') ?? 'Logout',
               onPressed: _handleLogout,
+              isOutlined: true,
+            ),
+            const SizedBox(height: 12),
+
+            // Delete Account Request Button
+            CustomButton(
+              label: localizations?.translate('request_delete_account') ??
+                  'Request Account Deletion',
+              onPressed: _handleDeleteAccountRequest,
               isOutlined: true,
             ),
           ],

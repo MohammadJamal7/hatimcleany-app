@@ -43,6 +43,48 @@ class SupabaseService {
     await _client.auth.signOut();
   }
 
+  Future<void> deleteUserAccount(String userId) async {
+    try {
+      // Get current user's JWT token
+      final session = _client.auth.currentSession;
+      
+      print('=== DELETE ACCOUNT DEBUG ===');
+      print('Session is null: ${session == null}');
+      print('Access token is empty: ${session?.accessToken.isEmpty ?? true}');
+      
+      if (session == null || session.accessToken.isEmpty) {
+        throw Exception('User must be authenticated to delete account');
+      }
+
+      print('Authorization header: Bearer ${session.accessToken.substring(0, 20)}...');
+
+      // Call Edge Function with Authorization header
+      final response = await _client.functions.invoke(
+        'delete-user',
+        headers: {
+          'Authorization': 'Bearer ${session.accessToken}',
+        },
+      );
+
+      print('Response status: ${response.status}');
+      print('Response data: ${response.data}');
+
+      // Check if the response contains an error
+      final responseData = response.data as Map<String, dynamic>;
+      if (responseData['error'] != null) {
+        throw Exception(responseData['error']);
+      }
+
+      // Sign out the user after successful deletion
+      await signOut();
+      print('=== DELETE ACCOUNT SUCCESS ===');
+    } catch (e) {
+      print('=== DELETE ACCOUNT ERROR: $e ===');
+      throw Exception('Failed to delete account: $e');
+    }
+  }
+
+
   User? getCurrentUser() {
     final session = _client.auth.currentSession;
     return session?.user;

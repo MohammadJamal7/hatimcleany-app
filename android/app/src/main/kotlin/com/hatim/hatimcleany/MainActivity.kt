@@ -1,4 +1,4 @@
-package com.example.hatimcleany
+package com.hatim.hatimcleany
 
 import io.flutter.embedding.android.FlutterActivity
 
